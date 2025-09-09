@@ -1,0 +1,96 @@
+/* ======== إعدادات عامة وخطوط ======== */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;700&display=swap');
+
+body {
+    font-family: 'Noto Sans Arabic', sans-serif;
+    background-color: #f0f2f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* ======== تنسيق بطاقة الوصفة ======== */
+.recipe-card {
+    background-color: #fff;
+    max-width: 700px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    overflow: hidden; /* لإخفاء أي أجزاء من الصورة تخرج عن الإطار المنحني */
+    display: flex;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.recipe-card:hover {
+    transform: translateY(-5px); /* رفع البطاقة للأعلى قليلاً عند مرور الماوس */
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+.recipe-image {
+    flex: 1; /* اجعل الصورة تأخذ نصف المساحة */
+}
+
+.recipe-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.recipe-content {
+    flex: 1; /* اجعل المحتوى يأخذ النصف الآخر */
+    padding: 2rem;
+}
+
+.recipe-category {
+    background-color: #FFC107;
+    color: #333;
+    padding: 4px 10px;
+    border-radius: 5px;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+h2 {
+    margin: 1rem 0 0.5rem;
+    font-size: 1.8rem;
+}
+
+.recipe-description {
+    color: #666;
+    margin-bottom: 1.5rem;
+}
+
+.recipe-meta {
+    display: flex;
+    gap: 20px;
+    color: #555;
+    margin-bottom: 1.5rem;
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+    padding: 10px 0;
+}
+
+.recipe-meta i {
+    margin-left: 5px; /* مسافة بسيطة بجانب الأيقونة */
+    color: #FFC107;
+}
+
+.recipe-details h3 {
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+    font-size: 1.2rem;
+    color: #333;
+}
+
+.recipe-details ul, .recipe-details ol {
+    padding-right: 20px; /* لإظهار التعداد بشكل صحيح في اللغة العربية */
+}
+
+/* ======== التجاوب مع الشاشات ======== */
+@media (max-width: 600px) {
+    .recipe-card {
+        flex-direction: column; /* تحويل التصميم إلى عمود في الجوال */
+        max-width: 350px;
+    }
+}

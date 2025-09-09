@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="sunset"><!-- غيّر data-theme إلى: ocean | emerald | sunset -->
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>بطاقة بورتفوليو</title>
+  <meta name="description" content="بطاقة بورتفوليو أنيقة ومركزة باستخدام HTML و CSS فقط — جاهزة للتخصيص" />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <style>
+    /* Fonts */
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap');
+
+    /* ====== Reset + Base ====== */
+    *,*::before,*::after{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:"Cairo",system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+      line-height:1.6;
+      -webkit-font-smoothing:antialiased;
+      text-rendering:optimizeLegibility;
+      /* الخلفية تعتمد على المتغيّرات، غيّرها من الثيمات بالأسفل */
+      background:
+        radial-gradient(1200px 800px at 80% -10%, hsl(var(--bg-spot-1) / .18), transparent),
+        radial-gradient(1000px 600px at 10% 110%, hsl(var(--bg-spot-2) / .15), transparent),
+        linear-gradient(to bottom, hsl(var(--bg-base-light)), hsl(var(--bg-base-light-2)));
+      color: hsl(222 25% 12%);
+    }
+    @media (prefers-color-scheme: dark){
+      body{
+        background:
+          radial-gradient(1200px 800px at 80% -10%, hsl(var(--bg-spot-1) / .18), transparent),
+          radial-gradient(1000px 600px at 10% 110%, hsl(var(--bg-spot-2) / .15), transparent),
+          linear-gradient(to bottom, hsl(var(--bg-base-dark)), hsl(var(--bg-base-dark-2)));
+        color: hsl(0 0% 98%);
+      }
+    }
+
+    /* ====== Theme variables ====== */
+    :root{
+      --radius: 22px;
+      --card-bg: hsl(0 0% 100% / 0.72);
+      --card-border: hsl(220 14% 85% / 0.8);
+      --text-muted: hsl(220 10% 40%);
+      --shadow: 0 10px 30px hsl(220 40% 2% / 0.08), 0 2px 10px hsl(220 40% 2% / 0.06);
+
+      /* ألوان افتراضية (تُستبدَل حسب الثيم) */
+      --accent-1: hsl(268 88% 58%);
+      --accent-2: hsl(216 92% 60%);
+      --accent-3: hsl(184 70% 50%);
+      --btn-bg: var(--accent-2);
+      --btn-text: white;
+
+      /* ألوان الخلفية */
+      --bg-spot-1: 210 90% 60%;  /* بقعة لونية 1 */
+      --bg-spot-2: 280 80% 60%;  /* بقعة لونية 2 */
+      --bg-base-light: 0 0% 100%;
+      --bg-base-light-2: 220 20% 96%;
+      --bg-base-dark: 230 15% 16%;
+      --bg-base-dark-2: 230 15% 12%;
+
+      --chip-bg: hsl(220 20% 95%);
+      --chip-text: hsl(222 30% 20%);
+    }
+
+    /* ====== ثيمات جاهزة — غيّر data-theme على <html> ====== */
+    /* Ocean (افتراضي) */
+    :root[data-theme="ocean"]{
+      --accent-1: hsl(268 88% 58%);
+      --accent-2: hsl(216 92% 60%);
+      --accent-3: hsl(184 70% 50%);
+      --btn-bg: var(--accent-2);
+      --bg-spot-1: 216 92% 60%;
+      --bg-spot-2: 268 88% 58%;
+    }
+    /* Emerald (أخضر أنيق) */
+    :root[data-theme="emerald"]{
+      --accent-1: hsl(142 70% 45%);
+      --accent-2: hsl(160 84% 39%);
+      --accent-3: hsl(192 70% 35%);
+      --btn-bg: var(--accent-2);
+      --bg-spot-1: 160 84% 39%;
+      --bg-spot-2: 142 70% 45%;
+    }
+    /* Sunset (وردي/كهرماني) */
+    :root[data-theme="sunset"]{
+      --accent-1: hsl(346 77% 55%);
+      --accent-2: hsl(25 95% 56%);
+      --accent-3: hsl(280 65% 55%);
+      --btn-bg: var(--accent-2);
+      --bg-spot-1: 25 95% 56%;
+      --bg-spot-2: 346 77% 55%;
+    }
+
+    @media (prefers-color-scheme: dark){
+      :root{
+        --card-bg: hsl(230 20% 14% / 0.72);
+        --card-border: hsl(230 20% 25% / 0.7);
+        --text-muted: hsl(220 10% 72%);
+        --chip-bg: hsl(230 15% 22%);
+        --chip-text: hsl(0 0% 98%);
+      }
+    }
+
+    .wrap{ min-height:100dvh; display:grid; place-items:center; padding:24px; }
+
+    /* ====== Card ====== */
+    .card{
+      position:relative; width:min(860px, 100%); border-radius:var(--radius);
+      background:var(--card-bg); border:1px solid var(--card-border); box-shadow:var(--shadow);
+      overflow:hidden; backdrop-filter: saturate(140%) blur(12px); -webkit-backdrop-filter: saturate(140%) blur(12px);
+      transition: transform .35s ease, box-shadow .35s ease; isolation:isolate;
+    }
+    .card:hover{ transform:translateY(-3px); box-shadow:0 14px 40px hsl(220 40% 2% / .12), 0 4px 16px hsl(220 40% 2% / .10); }
+
+    /* Accent top bar */
+    .card::before{
+      content:""; position:absolute; inset:0 0 auto 0; height:4px;
+      background: linear-gradient(90deg, var(--accent-1), var(--accent-2), var(--accent-3));
+    }
+
+    .content{ display:grid; gap:22px; padding:26px; grid-template-columns: 160px 1fr; align-items:center; }
+    @media (max-width: 720px){ .content{ grid-template-columns:1fr; padding:22px; } }
+
+    /* ====== Avatar with ring ====== */
+    .avatar{ --size:140px; width:var(--size); aspect-ratio:1/1; border-radius:50%; position:relative; margin-inline:auto; }
+    .avatar::before{
+      content:""; position:absolute; inset:-8px; border-radius:inherit;
+      background: conic-gradient(from 0deg, var(--accent-1), var(--accent-2), var(--accent-3), var(--accent-1));
+      -webkit-mask:
+        radial-gradient(circle calc(50% - 8px) at 50% 50%, transparent 97%, black 98%),
+        linear-gradient(#000,#000);
+      -webkit-mask-composite: xor; mask-composite: exclude;
+      filter: blur(.4px) saturate(120%);
+    }
+    .avatar img{ width:100%; height:100%; object-fit:cover; border-radius:50%; display:block; }
+
+    /* ====== Text ====== */
+    .title{ font-weight:800; font-size:clamp(22px, 3.4vw, 34px); letter-spacing:.2px; margin:0 }
+    .subtitle{ color:var(--text-muted); font-size:clamp(14px, 2.2vw, 17px); margin:4px 0 0 }
+    .bio{ margin:10px 0 0; color:var(--text-muted); font-weight:400 }
+
+    /* ====== Chips (skills) ====== */
+    .chips{ display:flex; flex-wrap:wrap; gap:10px; margin-top:14px }
+    .chip{
+      font-size:14px; padding:8px 12px; border-radius:999px; border:1px solid var(--card-border);
+      background:var(--chip-bg); color:var(--chip-text); letter-spacing:.2px;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .chip:hover{ transform: translateY(-2px); box-shadow: 0 6px 14px hsl(220 40% 2% /.12); }
+
+    /* ====== Buttons ====== */
+    .actions{ display:flex; flex-wrap:wrap; gap:12px; margin-top:18px }
+    .btn{ --_bg:var(--btn-bg); --_txt:var(--btn-text);
+      display:inline-flex; align-items:center; gap:10px; padding:12px 16px; border-radius:12px; border:1px solid var(--card-border);
+      background: var(--_bg); color: var(--_txt); text-decoration:none; font-weight:700; letter-spacing:.2px;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease; outline: none;
+    }
+    .btn:hover{ transform: translateY(-2px); box-shadow:0 10px 20px hsl(222 85% 40% / .25) }
+    .btn:focus-visible{ box-shadow: 0 0 0 4px hsl(222 85% 56% / .25) }
+    .btn--ghost{ --_bg: transparent; --_txt: inherit; backdrop-filter:saturate(120%); }
+    .btn--ghost:hover{ background: hsl(222 20% 96% / .8) }
+    @media (prefers-color-scheme: dark){ .btn--ghost:hover{ background: hsl(230 20% 18% / .85) } }
+
+    /* ====== Social ====== */
+    .social{ display:flex; align-items:center; gap:12px; margin-top:12px; flex-wrap:wrap }
+    .social a{ display:inline-flex; align-items:center; gap:8px; padding:8px 10px; border-radius:10px; text-decoration:none; color:inherit; border:1px solid var(--card-border) }
+    .social a:hover{ background:hsl(220 20% 96% / .75) }
+    @media (prefers-color-scheme: dark){ .social a:hover{ background:hsl(230 20% 18% / .85) } }
+
+    /* ====== Footer note ====== */
+    .note{ text-align:center; font-size:13px; color:var(--text-muted); padding:12px 18px 18px }
+
+    /* ====== A11y ====== */
+    .sr-only{ position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0 }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce){ *, *::before, *::after{ transition:none !important; animation:none !important } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <article class="card" aria-labelledby="name">
+      <div class="content">
+        <!-- Avatar -->
+        <figure class="avatar" aria-hidden="true">
+          <img src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?q=80&w=500&auto=format&fit=crop" alt="صورة شخصية رمزية" />
+        </figure>
+
+        <!-- Main info -->
+        <div>
+          <h1 class="title" id="name">عبيدالله الوسيدي</h1>
+          <p class="subtitle">Front‑End Developer • مصمم واجهات</p>
+          <p class="bio">مختص في بناء واجهات ويب عصرية وسريعة مع اهتمام بالتفاصيل والتجربة البصرية. أحب العمل على المكونات القابلة لإعادة الاستخدام والتصميم النظيف.</p>
+
+          <!-- Skills chips -->
+          <div class="chips" aria-label="المهارات">
+            <span class="chip">HTML5</span>
+            <span class="chip">CSS3 / Flexbox / Grid</span>
+            <span class="chip">Responsive</span>
+            <span class="chip">Accessibility</span>
+            <span class="chip">Tailwind / Sass</span>
+            <span class="chip">UI Design</span>
+          </div>
+
+          <!-- Actions -->
+          <div class="actions">
+            <!-- ✅ صحّحنا البريد: mailto: -->
+            <a class="btn" href="mailto:oalwsedy@gmail.com" aria-label="راسلني عبر البريد">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="m22 6-10 7L2 6"/></svg>
+              تواصل معي
+            </a>
+            <!-- 📝 غيّر الرابط إلى مسار ملف السيرة الخاص بك -->
+            <a class="btn btn--ghost" href="/cv.pdf" download aria-label="حمّل السيرة الذاتية">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              السيرة الذاتية
+            </a>
+          </div>
+
+          <!-- Social -->
+          <nav class="social" aria-label="روابط التواصل">
+            <!-- ✅ واتساب: استبدل 9665XXXXXXXX برقمك بصيغة دولية بدون + -->
+            <a href="https://wa.me/9665XXXXXXXX?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D8%B9%D8%A8%D9%8A%D8%AF%D8%A7%D9%84%D9%84%D9%87%20%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84%22" target="_blank" rel="noopener" aria-label="WhatsApp">
+              <!-- Bootstrap Icons: bi-whatsapp -->
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path d="M13.601 11.614c-.204-.102-1.204-.593-1.39-.662-.187-.07-.324-.102-.46.102-.137.204-.528.662-.647.799-.119.137-.238.153-.44.051-.204-.102-.861-.317-1.64-1.012-.606-.54-1.016-1.205-1.135-1.409-.119-.204-.013-.314.09-.416.092-.091.204-.238.306-.357.102-.119.136-.204.204-.34.07-.136.035-.255-.017-.357-.051-.102-.46-1.11-.632-1.515-.166-.4-.336-.347-.46-.354l-.393-.007c-.119 0-.306.043-.466.204-.159.159-.61.596-.61 1.455 0 .858.624 1.687.711 1.805.085.119 1.228 1.873 2.973 2.627.416.179.74.285 1.002.364.421.134.804.115 1.107.07.338-.051 1.204-.49 1.374-.963.17-.472.17-.877.119-.963-.051-.085-.186-.136-.392-.238Z"/>
+                <path d="M16 8a8 8 0 1 0-14.534 4.422L0 16l3.39-.889A8 8 0 1 0 16 8Z"/>
+              </svg>
+              WhatsApp
+            </a>
+
+            <!-- LinkedIn: ضع رابط حسابك الحقيقي -->
+            <a href="https://www.linkedin.com/in/USERNAME" target="_blank" rel="noopener" aria-label="LinkedIn">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.86 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5zM.5 8h4V24h-4zM8 8h3.8v2.2h.1c.5-1 1.8-2.2 3.8-2.2 4 0 4.8 2.6 4.8 6V24h-4v-6.6c0-1.6 0-3.6-2.2-3.6s-2.6 1.7-2.6 3.5V24H8z"/></svg>
+              LinkedIn
+            </a>
+
+            <!-- موقعي: غيّر الرابط إلى موقعك -->
+            <a href="https://yourdomain.com" target="_blank" rel="noopener" aria-label="Website">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 .001 20.001A10 10 0 0 0 12 2zm0 18c-4.4 0-8-3.6-8-8s3.6-8 8-8 8 3.6 8 8-3.6 8-8 8z"/><path d="M2 12h20M12 2c2.5 3 4 6.4 4 10s-1.5 7-4 10M12 2C9.5 5 8 8.4 8 12s1.5 7 4 10"/></svg>
+              موقعي
+            </a>
+          </nav>
+        </div>
+      </div>
+    </article>
+  </div>
+</body>
+</html>

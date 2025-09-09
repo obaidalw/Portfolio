@@ -1,0 +1,79 @@
+/* ======== إعدادات عامة وخطوط ======== */
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Tajawal', sans-serif;
+    background-color: #121212; /* خلفية داكنة لتبرز الصور */
+    color: #f5f5f5;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ======== تنسيقات الهيدر ======== */
+.portfolio-header {
+    text-align: center;
+    padding: 4rem 0;
+}
+
+.portfolio-header h1 {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+}
+
+.portfolio-header p {
+    font-size: 1.2rem;
+    color: #aaa;
+}
+
+/* ======== تنسيقات معرض الصور ======== */
+.photo-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    grid-auto-rows: 250px; /* تحديد ارتفاع الصفوف */
+    grid-auto-flow: dense; /* لمحاولة ملء الفراغات */
+    gap: 10px;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* تجعل الصورة تملأ العنصر بدون تشويه */
+    border-radius: 5px;
+}
+
+/* التحكم في حجم عناصر الشبكة */
+.gallery-item.tall {
+    grid-row: span 2; /* اجعل هذا العنصر يمتد على صفين */
+}
+
+.gallery-item.wide {
+    grid-column: span 2; /* اجعل هذا العنصر يمتد على عمودين */
+}
+
+/* ======== الفوتر ======== */
+footer {
+    text-align: center;
+    padding: 2rem 0;
+    color: #777;
+}
+
+
+/* ======== التجاوب مع الشاشات ======== */
+@media (max-width: 768px) {
+    .gallery-item.wide,
+    .gallery-item.tall {
+        /* إلغاء الامتداد في الشاشات الصغيرة لتبسيط الشبكة */
+        grid-column: auto;
+        grid-row: auto;
+    }
+}
